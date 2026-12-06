@@ -5,6 +5,7 @@ import { Shield, UserPlus, ShieldOff, Lock, Unlock, KeyRound, Plus } from "lucid
 import { DOMAIN_OPTIONS, LAYOUT_OPTIONS } from "@/lib/cv-schema";
 import { useDialog } from "@/components/ui/Dialog";
 import { Select } from "@/components/ui/Select";
+import { PageHeader } from "@/components/PageHeader";
 
 interface AdminUser {
   id: string;
@@ -167,16 +168,13 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6">
-      <div className="flex items-center gap-2">
-        <Shield className="w-6 h-6 text-brand-600" />
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-brand-950">Quản trị Hệ thống (Admin)</h1>
-          <p className="text-sm text-slate-500">
-            Cấp phát tài khoản user/password, quản lý 2FA và danh mục CV templates theo lĩnh vực.
-          </p>
-        </div>
-      </div>
+    <>
+      <PageHeader
+        title="Quản trị Hệ thống (Admin)"
+        description="Cấp phát tài khoản user/password, quản lý 2FA và danh mục CV templates theo lĩnh vực."
+        icon={<Shield />}
+      />
+      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-6xl mx-auto space-y-6">
 
       {msg && (
         <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm text-emerald-800">
@@ -385,6 +383,7 @@ export default function AdminPage() {
           ))}
         </div>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

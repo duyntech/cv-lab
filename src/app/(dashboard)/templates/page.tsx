@@ -6,6 +6,7 @@ import { LayoutTemplate, Plus, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { DOMAIN_OPTIONS, LAYOUT_OPTIONS } from "@/lib/cv-schema";
 import { useDialog } from "@/components/ui/Dialog";
+import { PageHeader } from "@/components/PageHeader";
 
 interface TemplateItem {
   id: string;
@@ -78,49 +79,49 @@ export default function TemplatesPage() {
   }
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-brand-950">Thư viện CV Templates theo Lĩnh vực</h1>
-          <p className="text-sm text-slate-500">
-            Các mẫu tối giản, chuẩn ATS, tập trung vào nhóm kỹ năng cốt lõi và hỗ trợ song ngữ VI/EN sẵn.
-          </p>
-        </div>
-        <Link
-          href="/cvs/new-ai"
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium"
-        >
-          <Sparkles className="w-4 h-4" />
-          <span>Để AI tự chọn mẫu từ kinh nghiệm</span>
-        </Link>
-      </div>
-
-      <div className="flex gap-2 mb-6 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
-        <button
-          onClick={() => setDomain("ALL")}
-          className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
-            domain === "ALL"
-              ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
-              : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
-          }`}
-        >
-          Tất cả lĩnh vực
-        </button>
-        {DOMAIN_OPTIONS.map((d) => (
-          <button
-            key={d.value}
-            onClick={() => setDomain(d.value)}
-            className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
-              domain === d.value
-                ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
-                : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
-            }`}
+    <>
+      <PageHeader
+        title="Thư viện CV Templates theo Lĩnh vực"
+        description="Các mẫu tối giản, chuẩn ATS, tập trung vào nhóm kỹ năng cốt lõi và hỗ trợ song ngữ VI/EN sẵn."
+        icon={<LayoutTemplate />}
+        actions={
+          <Link
+            href="/cvs/new-ai"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium"
           >
-            {d.labelVi}
-          </button>
-        ))}
-      </div>
-
+            <Sparkles className="w-4 h-4" />
+            <span>Để AI tự chọn mẫu từ kinh nghiệm</span>
+          </Link>
+        }
+        toolbar={
+          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+            <button
+              onClick={() => setDomain("ALL")}
+              className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
+                domain === "ALL"
+                  ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
+                  : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+              }`}
+            >
+              Tất cả lĩnh vực
+            </button>
+            {DOMAIN_OPTIONS.map((d) => (
+              <button
+                key={d.value}
+                onClick={() => setDomain(d.value)}
+                className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
+                  domain === d.value
+                    ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
+                    : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                }`}
+              >
+                {d.labelVi}
+              </button>
+            ))}
+          </div>
+        }
+      />
+      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-6xl mx-auto">
       {loading ? (
         <div className="text-sm text-slate-500 py-10 text-center">Đang tải thư viện mẫu...</div>
       ) : (
@@ -164,6 +165,7 @@ export default function TemplatesPage() {
           })}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

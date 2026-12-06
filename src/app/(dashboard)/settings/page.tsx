@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ShieldCheck, ShieldOff, Key, Sparkles, Trash2, Lock } from "lucide-react";
+import { ShieldCheck, ShieldOff, Key, Sparkles, Trash2, Lock, Settings2 } from "lucide-react";
 import { Select } from "@/components/ui/Select";
 import { AI_PROVIDER_OPTIONS } from "@/lib/ai/provider-options";
+import { PageHeader } from "@/components/PageHeader";
 
 interface AiConfigItem {
   id: string;
@@ -167,13 +168,14 @@ export default function SettingsPage() {
   }
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl mx-auto space-y-6">
-      <div>
-        <h1 className="text-xl sm:text-2xl font-bold text-brand-950">Cài đặt Tài khoản, Bảo mật 2FA & AI</h1>
-        <p className="text-sm text-slate-500">
-          Quản lý API Key AI cá nhân (mặc định Gemini) và bật/tắt xác thực 2 bước bằng Google Authenticator.
-        </p>
-      </div>
+    <>
+      <PageHeader
+        maxWidth="4xl"
+        title="Cài đặt Tài khoản, Bảo mật 2FA & AI"
+        description="Quản lý API Key AI cá nhân (mặc định Gemini) và bật/tắt xác thực 2 bước bằng Google Authenticator."
+        icon={<Settings2 />}
+      />
+      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-4xl mx-auto space-y-6">
 
       {message && (
         <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">
@@ -460,6 +462,7 @@ export default function SettingsPage() {
           </button>
         </form>
       </section>
-    </div>
+      </div>
+    </>
   );
 }

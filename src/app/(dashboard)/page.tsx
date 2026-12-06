@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { DOMAIN_OPTIONS } from "@/lib/cv-schema";
 import { useDialog } from "@/components/ui/Dialog";
+import { PageHeader } from "@/components/PageHeader";
 
 interface CvItem {
   id: string;
@@ -112,71 +113,71 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
-      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-bold text-brand-950">CV & Biến thể của tôi</h1>
-          <p className="text-sm text-slate-500">
-            Quản lý các bản CV song ngữ VI/EN, nhân bản biến thể theo vị trí ứng tuyển và theo dõi version.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
-          <Link
-            href="/cvs/new-ai"
-            className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-700 hover:from-brand-600 hover:to-brand-800 text-white text-sm font-medium shadow-sm transition"
-          >
-            <Sparkles className="w-4 h-4" />
-            <span>Tạo CV bằng AI</span>
-          </Link>
-          <Link
-            href="/templates"
-            className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 hover:border-brand-300 text-sm font-semibold transition"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Từ Template mẫu</span>
-          </Link>
-        </div>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-3 mb-6">
-        <div className="relative w-full sm:flex-1 sm:min-w-[220px] sm:max-w-sm">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => e.key === "Enter" && loadCvs()}
-            placeholder="Tìm theo tên CV, lĩnh vực..."
-            className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
-          />
-        </div>
-        <div className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
-          <button
-            onClick={() => setDomain("ALL")}
-            className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${
-              domain === "ALL"
-                ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
-                : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
-            }`}
-          >
-            Tất cả
-          </button>
-          {DOMAIN_OPTIONS.map((d) => (
-            <button
-              key={d.value}
-              onClick={() => setDomain(d.value)}
-              className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${
-                domain === d.value
-                  ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
-                  : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
-              }`}
-            >
-              {d.labelVi}
-            </button>
-          ))}
-        </div>
-      </div>
-
+    <>
+      <PageHeader
+        title="CV & Biến thể của tôi"
+        description="Quản lý các bản CV song ngữ VI/EN, nhân bản biến thể theo vị trí ứng tuyển và theo dõi version."
+        icon={<FileText />}
+        actions={
+          <>
+              <Link
+                href="/cvs/new-ai"
+                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-brand-500 to-brand-700 hover:from-brand-600 hover:to-brand-800 text-white text-sm font-medium shadow-sm transition"
+              >
+                <Sparkles className="w-4 h-4" />
+                <span>Tạo CV bằng AI</span>
+              </Link>
+              <Link
+                href="/templates"
+                className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 hover:border-brand-300 text-sm font-semibold transition"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Từ Template mẫu</span>
+              </Link>
+          </>
+        }
+        toolbar={
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="relative w-full sm:flex-1 sm:min-w-[220px] sm:max-w-sm">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <input
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && loadCvs()}
+                placeholder="Tìm theo tên CV, lĩnh vực..."
+                className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
+              />
+            </div>
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+              <button
+                onClick={() => setDomain("ALL")}
+                className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${
+                  domain === "ALL"
+                    ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
+                    : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                }`}
+              >
+                Tất cả
+              </button>
+              {DOMAIN_OPTIONS.map((d) => (
+                <button
+                  key={d.value}
+                  onClick={() => setDomain(d.value)}
+                  className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${
+                    domain === d.value
+                      ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
+                      : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                  }`}
+                >
+                  {d.labelVi}
+                </button>
+              ))}
+            </div>
+          </div>
+        }
+      />
+      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-6xl mx-auto">
       {loading ? (
         <div className="text-sm text-slate-500 py-12 text-center">Đang tải danh sách CV...</div>
       ) : cvs.length === 0 ? (
@@ -272,6 +273,7 @@ export default function DashboardPage() {
           ))}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

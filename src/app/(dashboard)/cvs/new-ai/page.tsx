@@ -8,6 +8,7 @@ import { DOMAIN_OPTIONS, type CvContent } from "@/lib/cv-schema";
 import { CvPreview } from "@/components/cv-templates/CvPreview";
 import { Select } from "@/components/ui/Select";
 import { AI_PROVIDER_OPTIONS } from "@/lib/ai/provider-options";
+import { PageHeader } from "@/components/PageHeader";
 
 interface GeneratedDraft {
   recommendedTemplate: {
@@ -96,16 +97,13 @@ export default function NewAiCvPage() {
   }
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
-      <div className="mb-6">
-        <h1 className="text-xl sm:text-2xl font-bold text-brand-950 flex items-center gap-2">
-          <Sparkles className="w-6 h-6 text-brand-600" />
-          Tạo CV mới bằng AI & Gợi ý Template
-        </h1>
-        <p className="text-sm text-slate-500 mt-1">
-          Nhập tóm tắt quá trình và kinh nghiệm làm việc của bạn. AI sẽ tự động phân tích kỹ năng, chọn template phù hợp nhất và dựng sẵn bản song ngữ VI/EN.
-        </p>
-      </div>
+    <>
+      <PageHeader
+        title="Tạo CV mới bằng AI & Gợi ý Template"
+        description="Nhập tóm tắt quá trình và kinh nghiệm làm việc của bạn. AI sẽ tự động phân tích kỹ năng, chọn template phù hợp nhất và dựng sẵn bản song ngữ VI/EN."
+        icon={<Sparkles />}
+      />
+      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-6xl mx-auto">
 
       {error && (
         <div className="mb-4 rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-700 flex items-center justify-between gap-3">
@@ -255,6 +253,7 @@ export default function NewAiCvPage() {
           )}
         </div>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

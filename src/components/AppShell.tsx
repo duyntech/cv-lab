@@ -118,7 +118,7 @@ export function AppShell({ user, children }: AppShellProps) {
         )}
       </div>
 
-      <nav className="flex-1 overflow-y-auto no-scrollbar p-3 space-y-1">
+      <nav className={`flex-1 p-3 space-y-1 ${compact ? "overflow-visible" : "overflow-y-auto no-scrollbar"}`}>
         {!compact && (
           <div className="px-3 pt-1 pb-2 text-[10px] font-semibold uppercase tracking-widest text-brand-300/60">
             Không gian làm việc
@@ -147,7 +147,7 @@ export function AppShell({ user, children }: AppShellProps) {
               <Icon className="w-[18px] h-[18px] shrink-0" />
               {!compact && <span className="truncate">{item.label}</span>}
               {compact && (
-                <span className="pointer-events-none absolute left-full ml-3 whitespace-nowrap rounded-md bg-brand-950 px-2 py-1 text-xs text-white opacity-0 shadow-lg ring-1 ring-white/10 transition-opacity group-hover:opacity-100 z-50">
+                <span className="pointer-events-none absolute left-full top-1/2 -translate-y-1/2 ml-3 whitespace-nowrap rounded-md bg-brand-600 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 -translate-x-1 shadow-lg shadow-brand-950/30 transition-all duration-150 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 z-50 before:absolute before:right-full before:top-1/2 before:-translate-y-1/2 before:border-4 before:border-transparent before:border-r-brand-600 before:content-['']">
                   {item.label}
                 </span>
               )}
@@ -222,7 +222,7 @@ export function AppShell({ user, children }: AppShellProps) {
     <div className="min-h-dvh lg:flex bg-slate-50">
       {/* Desktop sidebar */}
       <aside
-        className={`hidden lg:block sticky top-0 h-dvh shrink-0 bg-sidebar text-white keep-colors transition-[width] duration-200 ease-out ${
+        className={`hidden lg:block sticky top-0 z-30 h-dvh shrink-0 bg-sidebar text-white keep-colors transition-[width] duration-200 ease-out ${
           collapsed ? "w-[76px]" : "w-64"
         }`}
       >
@@ -266,7 +266,7 @@ export function AppShell({ user, children }: AppShellProps) {
         </aside>
       </div>
 
-      <main className="flex-1 min-w-0 overflow-x-hidden">
+      <main className="flex-1 min-w-0 overflow-x-clip">
         <DialogProvider>{children}</DialogProvider>
       </main>
     </div>
