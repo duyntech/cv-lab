@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { GitCompare, Minus, Plus, RotateCcw, Equal } from "lucide-react";
 import { Modal } from "@/components/ui/Modal";
+import { Select } from "@/components/ui/Select";
 import { diffCv, diffWords, type FieldChange } from "@/lib/cv-diff";
 import { parseCvContent, type CvContent } from "@/lib/cv-schema";
 
@@ -75,8 +76,11 @@ export function VersionCompare({
   const label = (vid: string) => (vid === CURRENT ? "Đang chỉnh sửa" : versions.find((v) => v.id === vid)?.label ?? "?");
   const restorable = leftId !== CURRENT && leftId !== currentVersionId;
 
-  const selectClass =
-    "w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500";
+  const versionOptions = versions.map((v) => ({
+    value: v.id,
+    label: `${v.label}${v.id === currentVersionId ? " (đang mở)" : ""}`,
+    hint: `${v.note || "Không ghi chú"} · ${new Date(v.createdAt).toLocaleString("vi-VN")}`,
+  }));
 
   return (
     <Modal
@@ -120,25 +124,17 @@ export function VersionCompare({
       <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-end gap-2 mb-4">
         <label className="block">
           <span className="text-[11px] font-semibold text-red-600 uppercase tracking-wide">Bản gốc (trước)</span>
-          <select value={leftId} onChange={(e) => setLeftId(e.target.value)} className={selectClass}>
-            {versions.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.label} — {v.note || "Không ghi chú"}
-              </option>
-            ))}
-          </select>
+          <Select value={leftId} onChange={setLeftId} options={versionOptions} className="w-full mt-1" />
         </label>
         <div className="hidden sm:block text-slate-400 pb-1.5">→</div>
         <label className="block">
           <span className="text-[11px] font-semibold text-emerald-600 uppercase tracking-wide">So với (sau)</span>
-          <select value={rightId} onChange={(e) => setRightId(e.target.value)} className={selectClass}>
-            <option value={CURRENT}>● Nội dung đang chỉnh sửa</option>
-            {versions.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.label} — {v.note || "Không ghi chú"}
-              </option>
-            ))}
-          </select>
+          <Select
+            value={rightId}
+            onChange={setRightId}
+            options={[{ value: CURRENT, label: "● Nội dung đang chỉnh sửa", hint: "Chưa lưu thành phiên bản" }, ...versionOptions]}
+            className="w-full mt-1"
+          />
         </label>
       </div>
 

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { ShieldCheck, ShieldOff, Key, Sparkles, Trash2, Lock } from "lucide-react";
+import { Select } from "@/components/ui/Select";
+import { AI_PROVIDER_OPTIONS } from "@/lib/ai/provider-options";
 
 interface AiConfigItem {
   id: string;
@@ -228,36 +230,42 @@ export default function SettingsPage() {
         <form onSubmit={handleSaveAiConfig} className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">Nhà cung cấp</label>
-            <select
+            <Select
               value={provider}
-              onChange={(e) => {
-                const p = e.target.value as "GEMINI" | "OPENAI" | "ANTHROPIC" | "CUSTOM";
+              onChange={(p) => {
                 setProvider(p);
                 setModelName(PROVIDER_MODELS[p][0]);
               }}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
-            >
-              <option value="GEMINI">Google Gemini (Mặc định)</option>
-              <option value="OPENAI">OpenAI</option>
-              <option value="ANTHROPIC">Anthropic Claude</option>
-              <option value="CUSTOM">Custom (OpenAI-compatible / Ollama / OpenRouter)</option>
-            </select>
+              options={AI_PROVIDER_OPTIONS.map((o) => ({ value: o.value, label: o.label, hint: o.hint }))}
+              className="w-full"
+              aria-label="Nhà cung cấp AI"
+            />
           </div>
 
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">Model</label>
             <input
               type="text"
-              list="model-suggestions"
               value={modelName}
               onChange={(e) => setModelName(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-500/25 focus:border-brand-500"
             />
-            <datalist id="model-suggestions">
+            <div className="flex flex-wrap gap-1.5 mt-1.5">
               {(PROVIDER_MODELS[provider] || []).map((m) => (
-                <option key={m} value={m} />
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setModelName(m)}
+                  className={`px-2 py-0.5 rounded-full border text-[11px] font-medium cursor-pointer transition-colors ${
+                    modelName === m
+                      ? "bg-brand-600 border-brand-600 text-white"
+                      : "bg-white border-slate-200 text-slate-600 hover:border-brand-300 hover:text-brand-700"
+                  }`}
+                >
+                  {m}
+                </button>
               ))}
-            </datalist>
+            </div>
           </div>
 
           {provider === "CUSTOM" && (
@@ -337,7 +345,7 @@ export default function SettingsPage() {
           {!totpEnabled && !qrDataUrl && (
             <button
               onClick={start2faSetup}
-              className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer"
+              className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20 text-sm font-semibold cursor-pointer"
             >
               Bật 2FA
             </button>
@@ -372,7 +380,7 @@ export default function SettingsPage() {
                   />
                   <button
                     type="submit"
-                    className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold cursor-pointer"
+                    className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20 text-sm font-semibold cursor-pointer"
                   >
                     Xác nhận bật
                   </button>
@@ -446,7 +454,7 @@ export default function SettingsPage() {
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-sm font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20 text-sm font-semibold cursor-pointer"
           >
             Cập nhật mật khẩu
           </button>

@@ -100,8 +100,8 @@ export default function TemplatesPage() {
           onClick={() => setDomain("ALL")}
           className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
             domain === "ALL"
-              ? "bg-brand-700 text-white shadow-sm"
-              : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
+              ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
+              : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
           }`}
         >
           Tất cả lĩnh vực
@@ -112,8 +112,8 @@ export default function TemplatesPage() {
             onClick={() => setDomain(d.value)}
             className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
               domain === d.value
-                ? "bg-brand-700 text-white shadow-sm"
-                : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
+                ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
+                : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
             }`}
           >
             {d.labelVi}
@@ -154,7 +154,7 @@ export default function TemplatesPage() {
                 <button
                   onClick={() => handleUseTemplate(tpl)}
                   disabled={creatingId === tpl.id}
-                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20 text-xs font-semibold transition disabled:opacity-50 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>{creatingId === tpl.id ? "Đang tạo..." : "Sử dụng mẫu này"}</span>

@@ -130,7 +130,7 @@ export default function DashboardPage() {
           </Link>
           <Link
             href="/templates"
-            className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-sm font-medium transition"
+            className="flex-1 sm:flex-none justify-center inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 hover:border-brand-300 text-sm font-semibold transition"
           >
             <Plus className="w-4 h-4" />
             <span>Từ Template mẫu</span>
@@ -155,8 +155,8 @@ export default function DashboardPage() {
             onClick={() => setDomain("ALL")}
             className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${
               domain === "ALL"
-                ? "bg-brand-600 text-white"
-                : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
+                ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
+                : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
             }`}
           >
             Tất cả
@@ -167,8 +167,8 @@ export default function DashboardPage() {
               onClick={() => setDomain(d.value)}
               className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${
                 domain === d.value
-                  ? "bg-brand-600 text-white"
-                  : "bg-white border border-slate-200 text-slate-600 hover:bg-slate-100"
+                  ? "bg-brand-600 border border-brand-600 text-white shadow-sm shadow-brand-600/20"
+                  : "bg-white border border-slate-200 text-slate-600 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
               }`}
             >
               {d.labelVi}

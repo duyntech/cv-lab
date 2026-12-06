@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Shield, UserPlus, ShieldOff, Lock, Unlock, KeyRound, Plus } from "lucide-react";
 import { DOMAIN_OPTIONS, LAYOUT_OPTIONS } from "@/lib/cv-schema";
 import { useDialog } from "@/components/ui/Dialog";
+import { Select } from "@/components/ui/Select";
 
 interface AdminUser {
   id: string;
@@ -219,14 +220,15 @@ export default function AdminPage() {
             placeholder="Mật khẩu (>= 6 ký tự)"
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
           />
-          <select
+          <Select
             value={role}
-            onChange={(e) => setRole(e.target.value as "USER" | "ADMIN")}
-            className="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
-          >
-            <option value="USER">USER</option>
-            <option value="ADMIN">ADMIN</option>
-          </select>
+            onChange={setRole}
+            options={[
+              { value: "USER", label: "USER", hint: "Người dùng thường" },
+              { value: "ADMIN", label: "ADMIN", hint: "Toàn quyền quản trị" },
+            ]}
+            aria-label="Vai trò"
+          />
           <button
             type="submit"
             className="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold cursor-pointer"
@@ -330,17 +332,13 @@ export default function AdminPage() {
             placeholder="Tên template mới"
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
           />
-          <select
+          <Select
             value={tplDomain}
-            onChange={(e) => setTplDomain(e.target.value)}
-            className="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
-          >
-            {DOMAIN_OPTIONS.map((d) => (
-              <option key={d.value} value={d.value}>
-                {d.labelVi}
-              </option>
-            ))}
-          </select>
+            onChange={setTplDomain}
+            options={DOMAIN_OPTIONS.map((d) => ({ value: d.value as string, label: d.labelVi, hint: d.labelEn }))}
+            menuMinWidth={220}
+            aria-label="Lĩnh vực"
+          />
           <input
             type="text"
             value={tplSubDomain}
@@ -348,20 +346,16 @@ export default function AdminPage() {
             placeholder="Chuyên ngành (VD: Cybersecurity)"
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
           />
-          <select
+          <Select
             value={tplLayout}
-            onChange={(e) => setTplLayout(e.target.value)}
-            className="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
-          >
-            {LAYOUT_OPTIONS.map((l) => (
-              <option key={l.key} value={l.key}>
-                {l.nameVi}
-              </option>
-            ))}
-          </select>
+            onChange={setTplLayout}
+            options={LAYOUT_OPTIONS.map((l) => ({ value: l.key as string, label: l.nameVi, hint: l.descVi }))}
+            menuMinWidth={300}
+            aria-label="Bố cục"
+          />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-sm font-semibold cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20 text-sm font-semibold cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Thêm mẫu
           </button>

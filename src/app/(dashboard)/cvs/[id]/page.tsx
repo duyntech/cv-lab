@@ -25,7 +25,9 @@ import {
   Target,
   Eye,
 } from "lucide-react";
-import { parseCvContent, type CvContent } from "@/lib/cv-schema";
+import { parseCvContent, LAYOUT_OPTIONS, type CvContent } from "@/lib/cv-schema";
+import { Select } from "@/components/ui/Select";
+import { AI_PROVIDER_OPTIONS } from "@/lib/ai/provider-options";
 import { CvPreview } from "@/components/cv-templates/CvPreview";
 import { useDialog } from "@/components/ui/Dialog";
 import { VersionCompare } from "@/components/VersionCompare";
@@ -650,7 +652,7 @@ export default function CvEditorPage({
             onClick={handlePreviewPdf}
             disabled={!!busy}
             title="Xem trước & tải PDF"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 hover:border-brand-300 text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>{busy === "preview-pdf" ? "..." : "PDF"}</span>
@@ -660,7 +662,7 @@ export default function CvEditorPage({
             onClick={() => handleExport("docx")}
             disabled={!!busy}
             title="Xuất DOCX"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 hover:border-brand-300 text-xs font-semibold cursor-pointer disabled:opacity-50 shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             <span>{busy === "export-docx" ? "..." : "DOCX"}</span>
@@ -669,23 +671,24 @@ export default function CvEditorPage({
 
         {/* Row 2: tools (horizontally scrollable on mobile) */}
         <div className="flex items-center gap-1.5 px-3 sm:px-4 pb-2.5 overflow-x-auto no-scrollbar">
-          <select
+          <Select
+            size="sm"
             value={templateId}
-            onChange={(e) => {
-              const nextId = e.target.value;
+            onChange={(nextId) => {
               setTemplateId(nextId);
               const found = templates.find((t) => t.id === nextId);
               if (found) setLayoutKey(found.layoutKey);
             }}
+            prefix="Mẫu:"
+            options={templates.map((t) => ({
+              value: t.id,
+              label: t.name,
+              hint: `${t.domain} · ${LAYOUT_OPTIONS.find((l) => l.key === t.layoutKey)?.nameVi ?? t.layoutKey}`,
+            }))}
+            menuMinWidth={300}
             title="Đổi mẫu trình bày"
-            className="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-slate-50 text-slate-700 max-w-[180px] shrink-0"
-          >
-            {templates.map((t) => (
-              <option key={t.id} value={t.id}>
-                Mẫu: {t.name}
-              </option>
-            ))}
-          </select>
+            className="max-w-[200px] shrink-0"
+          />
 
           {/* VI / EN Toggle */}
           <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 shrink-0">
@@ -707,19 +710,16 @@ export default function CvEditorPage({
             </button>
           </div>
 
-          <select
+          <Select
+            size="sm"
             value={aiProvider}
-            onChange={(e) =>
-              setAiProvider(e.target.value as "GEMINI" | "OPENAI" | "ANTHROPIC" | "CUSTOM")
-            }
+            onChange={setAiProvider}
+            prefix="AI:"
+            options={AI_PROVIDER_OPTIONS.map((o) => ({ value: o.value, label: o.short, hint: o.hint }))}
+            menuMinWidth={240}
             title="Chọn nhà cung cấp AI"
-            className="text-xs border border-slate-200 rounded-lg px-2 py-1.5 bg-white text-slate-700 shrink-0"
-          >
-            <option value="GEMINI">AI: Gemini</option>
-            <option value="OPENAI">AI: OpenAI</option>
-            <option value="ANTHROPIC">AI: Claude</option>
-            <option value="CUSTOM">AI: Custom</option>
-          </select>
+            className="shrink-0"
+          />
 
           <button
             onClick={handleTranslate}
@@ -755,7 +755,7 @@ export default function CvEditorPage({
               setActiveDrawer(opening ? "versions" : "none");
               if (opening) setMobileView("preview");
             }}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer shrink-0 whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 text-xs font-semibold cursor-pointer shrink-0 whitespace-nowrap"
           >
             <History className="w-3.5 h-3.5" />
             <span>Versions ({versions.length})</span>
@@ -765,7 +765,7 @@ export default function CvEditorPage({
             onClick={handleForkVariant}
             disabled={!!busy}
             title="Nhân bản thành Biến thể mới"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer shrink-0 whitespace-nowrap"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 text-xs font-semibold cursor-pointer shrink-0 whitespace-nowrap"
           >
             <GitBranch className="w-3.5 h-3.5" />
             <span>Biến thể</span>
@@ -1400,7 +1400,7 @@ export default function CvEditorPage({
                       {v.id !== currentVersionId && (
                         <button
                           onClick={() => handleRestoreVersion(v)}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-200 text-slate-700 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 cursor-pointer"
                         >
                           <RotateCcw className="w-3 h-3" /> Khôi phục
                         </button>

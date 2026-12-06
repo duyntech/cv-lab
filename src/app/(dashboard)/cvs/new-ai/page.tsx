@@ -6,6 +6,8 @@ import Link from "next/link";
 import { Sparkles, CheckCircle2, ArrowRight, Settings } from "lucide-react";
 import { DOMAIN_OPTIONS, type CvContent } from "@/lib/cv-schema";
 import { CvPreview } from "@/components/cv-templates/CvPreview";
+import { Select } from "@/components/ui/Select";
+import { AI_PROVIDER_OPTIONS } from "@/lib/ai/provider-options";
 
 interface GeneratedDraft {
   recommendedTemplate: {
@@ -141,36 +143,29 @@ export default function NewAiCvPage() {
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Lĩnh vực mục tiêu (tùy chọn)
               </label>
-              <select
+              <Select
                 value={targetDomain}
-                onChange={(e) => setTargetDomain(e.target.value)}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
-              >
-                <option value="">Tự động nhận diện</option>
-                {DOMAIN_OPTIONS.map((d) => (
-                  <option key={d.value} value={d.value}>
-                    {d.labelVi}
-                  </option>
-                ))}
-              </select>
+                onChange={setTargetDomain}
+                options={[
+                  { value: "", label: "Tự động nhận diện", hint: "AI tự chọn lĩnh vực phù hợp" },
+                  ...DOMAIN_OPTIONS.map((d) => ({ value: d.value as string, label: d.labelVi, hint: d.labelEn })),
+                ]}
+                className="w-full"
+                aria-label="Lĩnh vực mục tiêu"
+              />
             </div>
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Nhà cung cấp AI
               </label>
-              <select
+              <Select
                 value={provider}
-                onChange={(e) =>
-                  setProvider(e.target.value as "GEMINI" | "OPENAI" | "ANTHROPIC" | "CUSTOM")
-                }
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
-              >
-                <option value="GEMINI">Google Gemini (Mặc định)</option>
-                <option value="OPENAI">OpenAI</option>
-                <option value="ANTHROPIC">Anthropic Claude</option>
-                <option value="CUSTOM">Custom (OpenAI-compatible)</option>
-              </select>
+                onChange={setProvider}
+                options={AI_PROVIDER_OPTIONS.map((o) => ({ value: o.value, label: o.label, hint: o.hint }))}
+                className="w-full"
+                aria-label="Nhà cung cấp AI"
+              />
             </div>
           </div>
 
@@ -219,7 +214,7 @@ export default function NewAiCvPage() {
                   <button
                     onClick={handleAcceptAndCreate}
                     disabled={saving}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white shadow-sm shadow-brand-600/20 text-xs font-semibold cursor-pointer"
                   >
                     <span>{saving ? "Đang lưu..." : "Lưu & Mở trình biên tập"}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
