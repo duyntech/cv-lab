@@ -149,7 +149,7 @@ export default function DashboardPage() {
                 className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
-            <div className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+            <div className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 sm:flex-wrap">
               <button
                 onClick={() => setDomain("ALL")}
                 className={`shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition ${
@@ -177,7 +177,7 @@ export default function DashboardPage() {
           </div>
         }
       />
-      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-6xl mx-auto">
+      <div className="px-3 sm:px-4 lg:px-5 pt-2 pb-6">
       {loading ? (
         <div className="text-sm text-slate-500 py-12 text-center">Đang tải danh sách CV...</div>
       ) : cvs.length === 0 ? (
@@ -203,7 +203,7 @@ export default function DashboardPage() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4">
           {cvs.map((cv) => (
             <div
               key={cv.id}

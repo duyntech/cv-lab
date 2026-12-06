@@ -103,7 +103,7 @@ export default function NewAiCvPage() {
         description="Nhập tóm tắt quá trình và kinh nghiệm làm việc của bạn. AI sẽ tự động phân tích kỹ năng, chọn template phù hợp nhất và dựng sẵn bản song ngữ VI/EN."
         icon={<Sparkles />}
       />
-      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-6xl mx-auto">
+      <div className="px-3 sm:px-4 lg:px-5 pt-2 pb-6">
 
       {error && (
         <div className="mb-4 rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-700 flex items-center justify-between gap-3">
@@ -117,7 +117,7 @@ export default function NewAiCvPage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
         <form
           onSubmit={handleGenerate}
           className="lg:col-span-5 bg-white border border-slate-200 rounded-xl p-5 shadow-xs space-y-4"

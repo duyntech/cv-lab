@@ -174,7 +174,7 @@ export default function AdminPage() {
         description="Cấp phát tài khoản user/password, quản lý 2FA và danh mục CV templates theo lĩnh vực."
         icon={<Shield />}
       />
-      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-6xl mx-auto space-y-6">
+      <div className="px-3 sm:px-4 lg:px-5 pt-2 pb-6 space-y-4">
 
       {msg && (
         <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-2.5 text-sm text-emerald-800">

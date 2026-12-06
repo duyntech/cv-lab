@@ -10,18 +10,14 @@ interface PageHeaderProps {
   actions?: React.ReactNode;
   /** Extra row inside the sticky bar, e.g. search + filters */
   toolbar?: React.ReactNode;
-  /** Must match the page body width so edges line up */
-  maxWidth?: "4xl" | "6xl";
 }
-
-const MAX_W = { "4xl": "max-w-4xl", "6xl": "max-w-6xl" } as const;
 
 /**
  * Sticky page header. Sits under the mobile top bar (h-14) and at the very
  * top on desktop. Once the page scrolls it condenses (description hidden,
  * smaller title) and gains a border + shadow.
  */
-export function PageHeader({ title, description, icon, actions, toolbar, maxWidth = "6xl" }: PageHeaderProps) {
+export function PageHeader({ title, description, icon, actions, toolbar }: PageHeaderProps) {
   const [stuck, setStuck] = useState(false);
   const stuckRef = useRef(false);
 
@@ -51,8 +47,8 @@ export function PageHeader({ title, description, icon, actions, toolbar, maxWidt
         }`}
       >
         <div
-          className={`${MAX_W[maxWidth]} mx-auto px-4 sm:px-6 lg:px-8 transition-[padding] duration-200 ${
-            stuck ? "py-2.5" : "pt-4 sm:pt-6 lg:pt-8 pb-3"
+          className={`px-3 sm:px-4 lg:px-5 transition-[padding] duration-200 ${
+            stuck ? "py-2" : "pt-3 sm:pt-4 pb-2.5"
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
@@ -85,7 +81,7 @@ export function PageHeader({ title, description, icon, actions, toolbar, maxWidt
               </div>
             )}
           </div>
-          {toolbar && <div className={`transition-[margin] ${stuck ? "mt-2.5" : "mt-4"}`}>{toolbar}</div>}
+          {toolbar && <div className={`transition-[margin] ${stuck ? "mt-2" : "mt-3"}`}>{toolbar}</div>}
         </div>
       </header>
     </>

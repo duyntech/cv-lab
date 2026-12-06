@@ -817,7 +817,7 @@ export default function CvEditorPage({
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
         {/* Left: Structured Bilingual Editor */}
         <div
-          className={`${mobileView === "edit" ? "block" : "hidden"} lg:block lg:col-span-6 min-h-0 overflow-y-auto thin-scrollbar p-4 sm:p-5 space-y-5 bg-white border-r border-slate-200`}
+          className={`${mobileView === "edit" ? "block" : "hidden"} lg:block lg:col-span-6 min-h-0 overflow-y-auto thin-scrollbar p-3 sm:p-4 space-y-5 bg-white border-r border-slate-200`}
         >
           {/* Personal Info */}
           <section className="space-y-3">
@@ -1350,7 +1350,7 @@ export default function CvEditorPage({
 
         {/* Right: Live A4 Preview + Optional Versions/AI Review Drawer */}
         <div
-          className={`${mobileView === "preview" ? "block" : "hidden"} lg:block lg:col-span-6 min-h-0 overflow-y-auto thin-scrollbar p-3 sm:p-5 bg-brand-50/60 space-y-4`}
+          className={`${mobileView === "preview" ? "block" : "hidden"} lg:block lg:col-span-6 min-h-0 overflow-y-auto thin-scrollbar p-3 sm:p-4 bg-brand-50/60 space-y-4`}
         >
           {activeDrawer === "versions" && (
             <div className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3">

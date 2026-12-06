@@ -94,7 +94,7 @@ export default function TemplatesPage() {
           </Link>
         }
         toolbar={
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 sm:flex-wrap">
             <button
               onClick={() => setDomain("ALL")}
               className={`shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer ${
@@ -121,11 +121,11 @@ export default function TemplatesPage() {
           </div>
         }
       />
-      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-6xl mx-auto">
+      <div className="px-3 sm:px-4 lg:px-5 pt-2 pb-6">
       {loading ? (
         <div className="text-sm text-slate-500 py-10 text-center">Đang tải thư viện mẫu...</div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3 sm:gap-4">
           {templates.map((tpl) => {
             const layoutMeta = LAYOUT_OPTIONS.find((l) => l.key === tpl.layoutKey);
             return (

@@ -170,12 +170,11 @@ export default function SettingsPage() {
   return (
     <>
       <PageHeader
-        maxWidth="4xl"
         title="Cài đặt Tài khoản, Bảo mật 2FA & AI"
         description="Quản lý API Key AI cá nhân (mặc định Gemini) và bật/tắt xác thực 2 bước bằng Google Authenticator."
         icon={<Settings2 />}
       />
-      <div className="px-4 sm:px-6 lg:px-8 pt-3 pb-8 max-w-4xl mx-auto space-y-6">
+      <div className="px-3 sm:px-4 lg:px-5 pt-2 pb-6 space-y-4">
 
       {message && (
         <div className="rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-800">
@@ -189,7 +188,7 @@ export default function SettingsPage() {
       )}
 
       {/* AI Provider Settings */}
-      <section className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+      <section className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
         <div className="flex items-center gap-2 mb-4">
           <Sparkles className="w-5 h-5 text-brand-600" />
           <h2 className="text-lg font-bold text-slate-900">Cấu hình Nhà cung cấp AI (BYOK)</h2>
@@ -323,7 +322,7 @@ export default function SettingsPage() {
       </section>
 
       {/* 2FA Google Authenticator */}
-      <section className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+      <section className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
         <div className="flex items-center justify-between gap-4 mb-4">
           <div className="flex items-center gap-2">
             {totpEnabled ? (
@@ -431,7 +430,7 @@ export default function SettingsPage() {
       </section>
 
       {/* Change Password */}
-      <section className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+      <section className="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-xs">
         <div className="flex items-center gap-2 mb-4">
           <Lock className="w-5 h-5 text-slate-700" />
           <h2 className="text-lg font-bold text-slate-900">Đổi mật khẩu</h2>
