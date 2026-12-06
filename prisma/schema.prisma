@@ -1,0 +1,110 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String   @id @default(cuid())
+  username           String   @unique
+  fullName           String
+  passwordHash       String
+  role               String   @default("USER") // "ADMIN" | "USER"
+  isActive           Boolean  @default(true)
+  mustChangePassword Boolean  @default(false)
+
+  // 2FA Google Authenticator (TOTP)
+  totpEnabled        Boolean  @default(false)
+  totpSecretEnc      String?
+  backupCodesHash    String?
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  cvs                CvDocument[]
+  aiConfigs          AiProviderConfig[]
+}
+
+model Template {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  name             String
+  domain           String   // "IT" | "ACCOUNTING" | "HR" | "SALES" | ...
+  subDomain        String?
+  layoutKey        String   // "skill-matrix" | "modern-two-col" | "minimal-ats" | "executive-clean"
+  descriptionVi    String
+  descriptionEn    String
+  defaultContentVi String   // JSON CvContent
+  defaultContentEn String   // JSON CvContent
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  cvs              CvDocument[]
+}
+
+model CvDocument {
+  id               String   @id @default(cuid())
+  userId           String
+  templateId       String
+  parentCvId       String?
+  title            String
+  domain           String
+  tags             String   @default("[]") // JSON string[]
+  defaultLanguage  String   @default("vi") // "vi" | "en"
+  currentVersionId String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user             User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  template         Template     @relation(fields: [templateId], references: [id])
+  parentCv         CvDocument?  @relation("CvVariants", fields: [parentCvId], references: [id], onDelete: SetNull)
+  variants         CvDocument[] @relation("CvVariants")
+  versions         CvVersion[]
+}
+
+model CvVersion {
+  id            String   @id @default(cuid())
+  cvDocumentId  String
+  versionNumber Int
+  label         String
+  note          String?
+  contentVi     String   // JSON CvContent
+  contentEn     String   // JSON CvContent
+  createdAt     DateTime @default(now())
+
+  cvDocument    CvDocument    @relation(fields: [cvDocumentId], references: [id], onDelete: Cascade)
+  aiReviews     AiReviewLog[]
+}
+
+model AiProviderConfig {
+  id          String   @id @default(cuid())
+  userId      String?
+  provider    String   // "GEMINI" | "OPENAI" | "ANTHROPIC" | "CUSTOM"
+  modelName   String   // Default: "gemini-2.5-flash"
+  baseUrl     String?
+  apiKeyEnc   String
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+}
+
+model AiReviewLog {
+  id           String   @id @default(cuid())
+  cvVersionId  String
+  language     String   // "vi" | "en"
+  providerUsed String
+  modelUsed    String
+  overallScore Int
+  feedbackJson String
+  createdAt    DateTime @default(now())
+
+  cvVersion    CvVersion @relation(fields: [cvVersionId], references: [id], onDelete: Cascade)
+}

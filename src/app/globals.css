@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/*
+ * Brand palette — derived from the 5-step blue scale:
+ * #015C92  #2D82B5  #53A7D8  #88CDF6  #BCE6FF
+ */
+@theme {
+  --color-brand-50: #f1f9ff;
+  --color-brand-100: #e0f2ff;
+  --color-brand-200: #bce6ff;
+  --color-brand-300: #88cdf6;
+  --color-brand-400: #53a7d8;
+  --color-brand-500: #2d82b5;
+  --color-brand-600: #0f6ea6;
+  --color-brand-700: #015c92;
+  --color-brand-800: #034a75;
+  --color-brand-900: #06395a;
+  --color-brand-950: #05253b;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  }
+
+  /* Prevent iOS auto-zoom on focus: inputs need >= 16px on small screens */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-400);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-brand-950);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .thin-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-brand-300) transparent;
+  }
+
+  .bg-brand-gradient {
+    background-image: linear-gradient(135deg, #2d82b5 0%, #015c92 100%);
+  }
+
+  .bg-sidebar {
+    background-image: linear-gradient(180deg, #06395a 0%, #05253b 100%);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ───────────────────────── Dark mode ─────────────────────────
+ * Strategy: the light palette stays the source of truth. In dark mode we
+ * remap the neutral (slate/white) + light-tint variables on <body>, so every
+ * existing utility adapts without per-class `dark:` variants.
+ * `.keep-colors` restores the original palette for regions that must stay
+ * as designed (CV paper preview, the already-dark sidebar, login screen).
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* capture original values (computed on <html>, before the body remap) */
+  --c-white: var(--color-white);
+  --c-slate-50: var(--color-slate-50);
+  --c-slate-100: var(--color-slate-100);
+  --c-slate-200: var(--color-slate-200);
+  --c-slate-300: var(--color-slate-300);
+  --c-slate-400: var(--color-slate-400);
+  --c-slate-500: var(--color-slate-500);
+  --c-slate-600: var(--color-slate-600);
+  --c-slate-700: var(--color-slate-700);
+  --c-slate-800: var(--color-slate-800);
+  --c-slate-900: var(--color-slate-900);
+  --c-slate-950: var(--color-slate-950);
+  --c-brand-50: var(--color-brand-50);
+  --c-brand-100: var(--color-brand-100);
+  --c-brand-200: var(--color-brand-200);
+  --c-emerald-50: var(--color-emerald-50);
+  --c-emerald-100: var(--color-emerald-100);
+  --c-emerald-200: var(--color-emerald-200);
+  --c-amber-50: var(--color-amber-50);
+  --c-amber-100: var(--color-amber-100);
+  --c-amber-200: var(--color-amber-200);
+  --c-red-50: var(--color-red-50);
+  --c-red-100: var(--color-red-100);
+  --c-red-200: var(--color-red-200);
+}
+
+html.dark body {
+  color-scheme: dark;
+  --color-white: #0f1d2c;
+  --color-slate-50: #0a1520;
+  --color-slate-100: #132232;
+  --color-slate-200: #1d3044;
+  --color-slate-300: #2a4058;
+  --color-slate-400: #5b7590;
+  --color-slate-500: #8399b0;
+  --color-slate-600: #a3b5c7;
+  --color-slate-700: #c2d0dd;
+  --color-slate-800: #dae4ed;
+  --color-slate-900: #eaf1f7;
+  --color-slate-950: #f5f9fc;
+  --color-brand-50: #0d2539;
+  --color-brand-100: #12314b;
+  --color-brand-200: #1b4466;
+  --color-emerald-50: #0b2a22;
+  --color-emerald-100: #0f3a2e;
+  --color-emerald-200: #165140;
+  --color-amber-50: #2b210b;
+  --color-amber-100: #3b2d0f;
+  --color-amber-200: #574216;
+  --color-red-50: #2e1416;
+  --color-red-100: #3f1a1d;
+  --color-red-200: #5c2328;
+}
+
+html.dark .keep-colors {
+  color-scheme: light;
+  --color-white: var(--c-white);
+  --color-slate-50: var(--c-slate-50);
+  --color-slate-100: var(--c-slate-100);
+  --color-slate-200: var(--c-slate-200);
+  --color-slate-300: var(--c-slate-300);
+  --color-slate-400: var(--c-slate-400);
+  --color-slate-500: var(--c-slate-500);
+  --color-slate-600: var(--c-slate-600);
+  --color-slate-700: var(--c-slate-700);
+  --color-slate-800: var(--c-slate-800);
+  --color-slate-900: var(--c-slate-900);
+  --color-slate-950: var(--c-slate-950);
+  --color-brand-50: var(--c-brand-50);
+  --color-brand-100: var(--c-brand-100);
+  --color-brand-200: var(--c-brand-200);
+  --color-emerald-50: var(--c-emerald-50);
+  --color-emerald-100: var(--c-emerald-100);
+  --color-emerald-200: var(--c-emerald-200);
+  --color-amber-50: var(--c-amber-50);
+  --color-amber-100: var(--c-amber-100);
+  --color-amber-200: var(--c-amber-200);
+  --color-red-50: var(--c-red-50);
+  --color-red-100: var(--c-red-100);
+  --color-red-200: var(--c-red-200);
+}
+
+/* Text colours that are "dark ink" in light mode → light ink in dark mode.
+ * (Solid backgrounds like bg-brand-700 / bg-emerald-700 keep their values.) */
+@layer utilities {
+  html.dark .text-white:not(:where(.keep-colors, .keep-colors *)) { color: #fff; }
+  html.dark .text-brand-700:not(:where(.keep-colors, .keep-colors *)) { color: #6fb9e6; }
+  html.dark .text-brand-800:not(:where(.keep-colors, .keep-colors *)) { color: #88cdf6; }
+  html.dark .text-brand-900:not(:where(.keep-colors, .keep-colors *)),
+  html.dark .text-brand-950:not(:where(.keep-colors, .keep-colors *)) { color: #d6efff; }
+  html.dark .text-emerald-700:not(:where(.keep-colors, .keep-colors *)),
+  html.dark .text-emerald-800:not(:where(.keep-colors, .keep-colors *)),
+  html.dark .text-emerald-900:not(:where(.keep-colors, .keep-colors *)) { color: #6ee7b7; }
+  html.dark .text-amber-700:not(:where(.keep-colors, .keep-colors *)),
+  html.dark .text-amber-800:not(:where(.keep-colors, .keep-colors *)) { color: #fcd34d; }
+  html.dark .text-red-700:not(:where(.keep-colors, .keep-colors *)),
+  html.dark .text-red-800:not(:where(.keep-colors, .keep-colors *)),
+  html.dark .text-red-900:not(:where(.keep-colors, .keep-colors *)) { color: #fca5a5; }
+  html.dark .shadow-xs:not(:where(.keep-colors, .keep-colors *)) { box-shadow: none; }
+}

@@ -1,0 +1,21 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#53A7D8"/>
+      <stop offset="0.55" stop-color="#2D82B5"/>
+      <stop offset="1" stop-color="#015C92"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="23" y1="23" x2="35" y2="35" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2D82B5"/>
+      <stop offset="1" stop-color="#015C92"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#bg)"/>
+  <path d="M12 8h10.5L29 14.5V30a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Z" fill="#FFFFFF"/>
+  <path d="M22.5 8v4.5a2 2 0 0 0 2 2H29Z" fill="#BCE6FF"/>
+  <rect x="13" y="17" width="9" height="2" rx="1" fill="#2D82B5"/>
+  <rect x="13" y="21" width="11" height="2" rx="1" fill="#88CDF6"/>
+  <rect x="13" y="25" width="6" height="2" rx="1" fill="#88CDF6"/>
+  <circle cx="29" cy="29" r="6.5" fill="url(#badge)" stroke="#FFFFFF" stroke-width="1.75"/>
+  <path d="M29 25.4c.35 2.05 1.55 3.25 3.6 3.6-2.05.35-3.25 1.55-3.6 3.6-.35-2.05-1.55-3.25-3.6-3.6 2.05-.35 3.25-1.55 3.6-3.6Z" fill="#BCE6FF"/>
+</svg>
