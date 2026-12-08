@@ -1,138 +1,138 @@
 # CV-Lab
 
-Công cụ quản lý CV song ngữ **Tiếng Việt / English**, tập trung vào kỹ năng, có AI hỗ trợ.
-Một CV có thể có nhiều **phiên bản** (version) và nhiều **biến thể** (variant) theo từng vị trí ứng tuyển, và xuất được ra **PDF / DOCX**.
+A skill-focused, bilingual (**Vietnamese / English**) CV management tool with AI assistance.
+Each CV supports multiple **versions** and **variants** tailored to different job applications, and can be exported to **PDF / DOCX**.
 
-## Tính năng
+## Features
 
-- **Soạn CV song ngữ:** soạn song song bản VI và EN, xem trước trực tiếp theo 4 mẫu trình bày (Skill-Matrix, Hiện đại 2 cột, Tối giản ATS, Executive).
-- **AI:**
-  - Tạo CV từ đoạn tóm tắt kinh nghiệm.
-  - Dịch VI ↔ EN.
-  - Viết lại phần tóm tắt.
-  - Chấm điểm CV (tổng thể, ATS, kỹ năng, thành tích).
-  - **Đối chiếu với JD:** chấm độ phù hợp, liệt kê kỹ năng còn thiếu, gợi ý chỉnh sửa. Gợi ý có thể áp dụng vào CV hiện tại hoặc tạo thành biến thể riêng. AI không được thêm kỹ năng không có trong CV.
-  - Hỗ trợ Gemini (mặc định), OpenAI, Anthropic Claude và API tương thích OpenAI (OpenRouter, Ollama…).
-- **Phiên bản & biến thể:**
-  - Lưu mốc phiên bản và khôi phục.
-  - So sánh 2 phiên bản, tô thay đổi theo từng từ.
-  - Nhân bản CV thành biến thể.
-- **Soạn thảo:**
-  - Tự động lưu, lưu nhanh bằng `Ctrl+S`, cảnh báo khi rời trang mà chưa lưu.
-  - Đổi thứ tự các mục bằng nút lên/xuống.
-- **Xuất file:** xem trước đúng file PDF do server tạo trước khi tải về; xuất DOCX.
-- **Bảo mật:**
-  - Đăng nhập bằng JWT cookie.
-  - Xác thực 2 lớp (TOTP, Google Authenticator) kèm mã dự phòng.
-  - API key của AI được mã hóa AES trước khi lưu vào DB.
-- **Quản trị (Admin):** tạo và khóa tài khoản, đặt lại mật khẩu, reset 2FA, quản lý thư viện mẫu.
-- **Giao diện:** tông xanh thương hiệu, sidebar thu gọn được, dùng tốt trên mobile, có chế độ Sáng / Tối / Theo hệ thống.
+- **Bilingual CV Editor:** Edit Vietnamese (VI) and English (EN) versions side by side with real-time live preview across 4 layouts (Skill-Matrix, Modern Two-Column, Minimal ATS, Executive).
+- **AI Assistance:**
+  - Generate a CV from a free-form experience summary.
+  - Bidirectional VI ↔ EN translation.
+  - Rewrite the professional summary.
+  - Score & review CVs (Overall, ATS readiness, Skills, Impact).
+  - **JD Matching:** Score job fit, list missing skills, and suggest tailored edits. Suggestions can be applied to the current CV or saved as a separate variant. AI is instructed not to fabricate skills absent from the CV.
+  - Supports Google Gemini (default), OpenAI, Anthropic Claude, and OpenAI-compatible APIs (OpenRouter, Ollama, etc.).
+- **Versions & Variants:**
+  - Save version snapshots and restore any previous version.
+  - Compare two versions with word-level diff highlighting.
+  - Clone a CV into a new variant.
+- **Editing Experience:**
+  - Auto-save, quick save with `Ctrl+S`, and unsaved-changes warning before leaving the page.
+  - Reorder items with up/down controls.
+- **Export:** Preview the exact server-generated PDF before downloading; export to DOCX.
+- **Security:**
+  - JWT HttpOnly cookie authentication.
+  - Two-Factor Authentication (TOTP, Google Authenticator) with backup codes.
+  - AI API keys encrypted with AES before being stored in the database.
+- **Admin Console:** Create and lock/unlock accounts, reset passwords, reset 2FA, and manage the template library.
+- **UI & Theme:** Brand blue palette, collapsible sidebar, mobile-friendly layout, and Light / Dark / System theme modes.
 
-## Công nghệ
+## Tech Stack
 
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Prisma 6 + SQLite · Zod · puppeteer-core (PDF) · docx · jose (JWT) · otpauth (2FA)
 
-## Yêu cầu
+## Prerequisites
 
-- **Node.js** 20 trở lên.
-- **Google Chrome hoặc Microsoft Edge** cài trên máy chạy server, dùng để xuất PDF. App tự dò các đường dẫn cài đặt mặc định trên Windows và Linux. Nếu không tìm thấy, hãy đặt `CHROME_EXECUTABLE_PATH`.
+- **Node.js** 20 or higher.
+- **Google Chrome or Microsoft Edge** installed on the server machine for PDF export. The app auto-detects default installation paths on Windows and Linux. If not found, set `CHROME_EXECUTABLE_PATH`.
 
-## Cài đặt & chạy
+## Setup & Running Locally
 
 ```bash
 npm install
 
-# 1. Tạo file .env (xem bảng biến môi trường bên dưới)
+# 1. Create a .env file (see the Environment Variables table below)
 
-# 2. Tạo database SQLite và nạp dữ liệu mẫu
+# 2. Initialize the SQLite database and seed sample data
 npm run db:push
 npm run db:seed
 
-# 3. Chạy môi trường dev
+# 3. Start the development server
 npm run dev
 ```
 
-Mở http://localhost:3000.
+Open http://localhost:3000.
 
-### Tài khoản mặc định (sau khi seed)
+### Default Accounts (after seeding)
 
-| Tài khoản | Mật khẩu                                         | Vai trò |
-| --------- | ------------------------------------------------ | ------- |
-| `admin`   | `Admin@123456` (hoặc giá trị `SEED_ADMIN_PASSWORD`) | ADMIN   |
-| `demo`    | `User@123456`                                    | USER    |
+| Username | Password                                          | Role  |
+| -------- | ------------------------------------------------- | ----- |
+| `admin`  | `Admin@123456` (or the `SEED_ADMIN_PASSWORD` env) | ADMIN |
+| `demo`   | `User@123456`                                     | USER  |
 
-> ⚠️ Hãy đổi mật khẩu các tài khoản này trước khi triển khai ở bất kỳ đâu ngoài máy cá nhân.
+> ⚠️ Change these default passwords before deploying anywhere outside your local machine.
 
-## Biến môi trường
+## Environment Variables
 
-| Biến                     | Bắt buộc | Mô tả |
-| ------------------------ | -------- | ----- |
-| `DATABASE_URL`           | ✅       | Chuỗi kết nối SQLite, ví dụ `file:./dev.db` (đường dẫn tính từ thư mục `prisma/`). |
-| `JWT_SECRET`             | ✅*      | Khóa ký phiên đăng nhập. Nếu bỏ trống, app dùng một giá trị mặc định chỉ hợp cho dev. |
-| `APP_ENCRYPTION_KEY`     | ✅*      | Khóa AES-256 để mã hóa API key của AI, dạng **64 ký tự hex**. Nếu bỏ trống, khóa được suy ra từ `JWT_SECRET` (chỉ nên dùng khi dev). |
-| `GEMINI_API_KEY`         |          | Key Gemini dùng chung cho cả hệ thống, dùng khi người dùng chưa nhập key riêng trong **Cài đặt**. |
-| `CHROME_EXECUTABLE_PATH` |          | Đường dẫn tới Chrome/Edge để xuất PDF, khi app không tự tìm được. |
-| `SEED_ADMIN_PASSWORD`    |          | Mật khẩu cho tài khoản `admin` khi chạy seed. |
+| Variable                 | Required | Description |
+| ------------------------ | -------- | ----------- |
+| `DATABASE_URL`           | ✅       | SQLite connection string, e.g. `file:./dev.db` (path relative to the `prisma/` directory). |
+| `JWT_SECRET`             | ✅*      | Secret key for signing login sessions. Falls back to a dev-only default if omitted. |
+| `APP_ENCRYPTION_KEY`     | ✅*      | AES-256 key for encrypting AI API keys (**64 hex characters**). Derived from `JWT_SECRET` if omitted (dev only). |
+| `GEMINI_API_KEY`         |          | System-wide fallback Gemini API key used when a user has not entered their own key in **Settings**. |
+| `CHROME_EXECUTABLE_PATH` |          | Path to Chrome/Edge executable for PDF export if auto-detection fails. |
+| `SEED_ADMIN_PASSWORD`    |          | Password for the default `admin` account when running the seed script. |
 
-\* Bắt buộc khi chạy production.
+\* Required in production.
 
-Ví dụ `.env`:
+Example `.env`:
 
 ```env
 DATABASE_URL="file:./dev.db"
-JWT_SECRET="thay-bang-chuoi-ngau-nhien-dai"
-APP_ENCRYPTION_KEY="<64 ký tự hex>"
+JWT_SECRET="replace-with-a-long-random-string"
+APP_ENCRYPTION_KEY="<64 hex characters>"
 GEMINI_API_KEY=""
 ```
 
-Tạo nhanh khóa hex:
+Generate a random 64-character hex key:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-> Nếu đổi `APP_ENCRYPTION_KEY` sau khi đã có dữ liệu, các API key đã lưu sẽ không giải mã được nữa và người dùng phải nhập lại.
+> Changing `APP_ENCRYPTION_KEY` after data has been saved will prevent existing stored API keys from being decrypted; users will need to re-enter them.
 
 ## Scripts
 
-| Lệnh                 | Mô tả |
-| -------------------- | ----- |
-| `npm run dev`        | Chạy server dev |
-| `npm run build`      | Build bản production |
-| `npm run start`      | Chạy bản production đã build |
-| `npm run typecheck`  | Kiểm tra kiểu TypeScript |
-| `npm run db:push`    | Đồng bộ `prisma/schema.prisma` vào database |
-| `npm run db:seed`    | Nạp tài khoản và các mẫu CV mặc định |
-| `npm run db:studio`  | Mở Prisma Studio để xem và sửa dữ liệu |
+| Command             | Description |
+| ------------------- | ----------- |
+| `npm run dev`       | Start the development server |
+| `npm run build`     | Build for production |
+| `npm run start`     | Start the built production server |
+| `npm run typecheck` | Run TypeScript type checking |
+| `npm run db:push`   | Sync `prisma/schema.prisma` to the database |
+| `npm run db:seed`   | Seed default accounts and CV templates |
+| `npm run db:studio` | Open Prisma Studio to inspect and edit data |
 
-## Cấu trúc thư mục
+## Project Structure
 
 ```
 prisma/
   schema.prisma          # User, CvTemplate, CvDocument, CvVersion, AiProviderConfig, AiReviewLog…
-  seed.ts                # Tài khoản mặc định + thư viện mẫu CV
+  seed.ts                # Default accounts + CV template library
 src/
   app/
-    (auth)/login/        # Đăng nhập + bước 2FA
-    (dashboard)/         # Danh sách CV, trình biên tập, tạo bằng AI, mẫu, cài đặt, admin
+    (auth)/login/        # Login + 2FA verification step
+    (dashboard)/         # CV list, editor, AI generator, templates, settings, admin
     api/                 # Route handlers: auth, cvs, versions, export, ai, admin
-    globals.css          # Bảng màu brand-* và chế độ tối
+    globals.css          # brand-* color palette and dark mode variables
   components/
-    AppShell.tsx         # Sidebar (thu gọn được) + menu mobile
-    cv-templates/        # CvPreview: xem trước CV trên web
+    AppShell.tsx         # Collapsible sidebar + mobile navigation
+    cv-templates/        # CvPreview: live web CV preview
     ui/                  # Dialog (confirm/prompt), Modal
-    VersionCompare.tsx   # So sánh phiên bản
-    JdMatchModal.tsx     # Đối chiếu JD
+    VersionCompare.tsx   # Version diff comparison
+    JdMatchModal.tsx     # JD matching modal
   lib/
-    ai/                  # Chọn nhà cung cấp AI, gọi API, prompt
-    export/              # Render HTML → PDF (puppeteer), DOCX
-    cv-schema.ts         # Schema nội dung CV (Zod)
-    cv-diff.ts           # Thuật toán so sánh nội dung CV
+    ai/                  # AI provider resolver, API calls, prompts
+    export/              # HTML → PDF (puppeteer), DOCX generators
+    cv-schema.ts         # CV content schema (Zod)
+    cv-diff.ts           # CV content diff algorithm
 ```
 
-## Ghi chú cho người phát triển
+## Developer Notes
 
-- **Màu sắc:** dùng thang `brand-50` … `brand-950` định nghĩa trong `globals.css`. Không dùng `sky-*` hay `indigo-*` cho giao diện app.
-- **Chế độ tối:** được làm bằng cách đổi biến màu (`slate`, `white`, các tông nhạt) ngay trên `<body>`, nên phần lớn component không cần thêm class `dark:`. Vùng nào phải giữ màu gốc (giấy CV, sidebar, trang đăng nhập) thì gắn class `keep-colors`.
-- **Xem trước và file xuất:** `CvPreview.tsx` (web) và `lib/export/html-renderer.ts` (PDF) là hai bản render riêng. Khi sửa bố cục hoặc màu của một mẫu CV, phải sửa cả hai cho khớp.
-- **Hộp thoại:** không dùng `window.prompt/confirm`. Hãy dùng `useDialog()` trong `components/ui/Dialog.tsx`.
+- **Colors:** Use the `brand-50` … `brand-950` scale defined in `globals.css`. Avoid `sky-*` or `indigo-*` for app UI elements.
+- **Dark Mode:** Implemented by swapping CSS color variables (`slate`, `white`, light tints) directly on `<body>`, so most components do not need `dark:` utility classes. Add the `keep-colors` class to regions that must retain their original colors (CV paper, sidebar, login page).
+- **Preview & Export Parity:** `CvPreview.tsx` (web) and `lib/export/html-renderer.ts` (PDF) are separate renderers. When updating a CV template's layout or styling, update both to keep them in sync.
+- **Dialogs:** Avoid `window.prompt`/`window.confirm`. Use `useDialog()` from `components/ui/Dialog.tsx` instead.
