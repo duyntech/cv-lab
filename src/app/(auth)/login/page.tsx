@@ -181,6 +181,18 @@ export default function LoginPage() {
             </button>
           </form>
         )}
+
+        <div className="mt-6 pt-4 border-t border-slate-100 text-center text-xs text-slate-400">
+          © 2026{" "}
+          <a
+            href="https://github.com/duyntech"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-slate-500 hover:text-brand-600 transition-colors"
+          >
+            duyntech
+          </a>
+        </div>
       </div>
     </div>
   );

@@ -214,6 +214,26 @@ export function AppShell({ user, children }: AppShellProps) {
             )}
           </button>
         )}
+
+        <div
+          className={`pt-2 mt-1 border-t border-white/10 text-[11px] text-brand-200/50 ${
+            compact ? "text-center" : "px-3"
+          }`}
+          title="Copyright © 2026 duyntech"
+        >
+          {compact ? (
+            "© 26"
+          ) : (
+            <a
+              href="https://github.com/duyntech"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-brand-100 transition-colors"
+            >
+              © 2026 duyntech
+            </a>
+          )}
+        </div>
       </div>
     </div>
   );

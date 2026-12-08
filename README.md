@@ -136,3 +136,7 @@ src/
 - **Dark Mode:** Implemented by swapping CSS color variables (`slate`, `white`, light tints) directly on `<body>`, so most components do not need `dark:` utility classes. Add the `keep-colors` class to regions that must retain their original colors (CV paper, sidebar, login page).
 - **Preview & Export Parity:** `CvPreview.tsx` (web) and `lib/export/html-renderer.ts` (PDF) are separate renderers. When updating a CV template's layout or styling, update both to keep them in sync.
 - **Dialogs:** Avoid `window.prompt`/`window.confirm`. Use `useDialog()` from `components/ui/Dialog.tsx` instead.
+
+## License
+
+Copyright © 2026 **duyntech**. Licensed under the [MIT License](LICENSE).
